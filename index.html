@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>石頭天空島 - 抗性計算器</title>
+    <style>
+        :root { --accent: #ff9f43; --bg: #2d3436; --card-bg: #1e272e; }
+        body { font-family: "Microsoft JhengHei", sans-serif; background-color: var(--bg); color: white; margin: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+        
+        .banner-container { width: 100%; max-width: 1000px; margin-top: 20px; overflow: hidden; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.5); }
+        .banner-image { width: 100%; height: auto; display: block; }
+
+        .calc-container { background: var(--card-bg); padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); display: flex; gap: 20px; align-items: center; border: 1px solid #444; margin-top: 30px; margin-bottom: 50px; }
+        
+        .input-section { display: flex; flex-direction: column; gap: 8px; }
+        label { font-size: 0.9rem; color: #aaa; letter-spacing: 1px; }
+        input { background: #333; border: 2px solid var(--accent); color: white; padding: 12px; border-radius: 8px; font-size: 1.3rem; width: 120px; text-align: center; outline: none; transition: 0.3s; }
+        input:focus { border-color: #feca57; box-shadow: 0 0 12px rgba(254, 202, 87, 0.4); }
+
+        .arrow { font-size: 1.8rem; color: var(--accent); }
+
+        .result-section { text-align: center; min-width: 160px; }
+        .result-label { font-size: 0.9rem; color: #aaa; margin-bottom: 8px; }
+        .result-value { font-size: 2.2rem; font-weight: bold; color: var(--accent); text-shadow: 0 0 8px rgba(255, 159, 67, 0.3); }
+        
+        .footer { font-size: 0.8rem; color: #666; margin-top: auto; padding-bottom: 20px; }
+
+        @media (max-width: 480px) {
+            .calc-container { flex-direction: column; padding: 20px; }
+            .arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="banner-container">
+    <img src="header.png" alt="石頭天空島 Sky Island" class="banner-image">
+</div>
+
+<div class="calc-container">
+    <div class="input-section">
+        <label for="resInput">輸入最低抗性</label>
+        <input type="number" id="resInput" placeholder="0" oninput="doMath()" step="any">
+    </div>
+
+    <div class="arrow">➜</div>
+
+    <div class="result-section">
+        <div class="result-label">計算結果須點體</div>
+        <div id="outValue" class="result-value">0</div>
+    </div>
+</div>
+
+<div class="footer">石頭天空島遊戲專用工具</div>
+
+<script>
+    function doMath() {
+        const val = parseFloat(document.getElementById('resInput').value);
+        const output = document.getElementById('outValue');
+
+        if (isNaN(val)) {
+            output.innerText = "0";
+            return;
+        }
+
+        if (val >= 28) {
+            output.innerText = "0";
+        } else {
+            // 已更新公式為：Math.ceil((28 - 輸入值) / 0.066)
+            const result = Math.ceil((28 - val) / 0.066);
+            output.innerText = result;
+        }
+    }
+</script>
+
+</body>
+</html>
